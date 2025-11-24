@@ -1,0 +1,68 @@
+name: space-sonification
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # Python version - Taichi requires >=3.8, <=3.12 (as of late 2024)
+  # Python 3.14 is too new, downgrade to 3.11 for compatibility
+  - python=3.11
+  
+  # Core computation
+  - numpy>=1.24.0
+  - scipy>=1.10.0
+  
+  # Astronomy libraries
+  - astropy>=5.2
+  - astroquery>=0.4.6
+  
+  # Audio/OSC
+  - pip
+  - pip:
+      - python-osc>=1.8.0
+  
+  # GPU acceleration & rendering (install via pip after environment creation)
+  # Note: Taichi must be installed via pip, not conda
+  # - pip: taichi>=1.7.0
+  
+  # Development tools
+  - pytest>=7.4.0
+  - pytest-benchmark>=4.0.0
+  - black>=23.0.0
+  - pylint>=2.17.0
+  
+  # Performance monitoring
+  - psutil>=5.9.0
+  - memory_profiler>=0.61.0
+  
+  # Documentation
+  - sphinx>=6.0.0
+  - sphinx-rtd-theme>=1.2.0
+  
+  # Jupyter (for exploration)
+  - jupyter>=1.0.0
+  - matplotlib>=3.7.0  # For comparison benchmarks only
+  - ipywidgets>=8.0.0
+
+# Post-installation steps (run after creating environment):
+# 1. conda activate space-sonification
+# 2. pip install taichi>=1.7.0
+# 3. python -m taichi test  # Verify GPU support
+# 4. python benchmarks/test_taichi.py  # Run Stage 0 tests
+
+# Platform notes:
+# - Windows: Requires Visual C++ Build Tools for some packages
+# - Linux: May need mesa-libGL-devel for OpenGL support
+# - macOS: Should work out of box (Metal backend for GPU)
+
+# GPU Requirements:
+# - NVIDIA: CUDA 10.0+ (for ti.gpu on CUDA)
+# - AMD: ROCm support (experimental in Taichi)
+# - Intel: OpenGL backend fallback
+# - Apple Silicon: Metal backend (native support)
+
+# To create environment:
+# conda env create -f environment.yml
+
+# To update environment:
+# conda env update -f environment.yml --prune
