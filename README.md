@@ -18,7 +18,7 @@ python -m taichi test  # Verify installation
 
 ### 3. Run Stage 0 Benchmarks
 ```bash
-# Profile POC performance
+# Profile Proof of Concept performance
 python benchmarks/profile_poc.py
 
 # Test Taichi feasibility
